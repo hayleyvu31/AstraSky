@@ -1,0 +1,111 @@
+# AstraSky Prompt Engineering Log
+### Workshop 8 · Managing with AI · Final Exam (Vibe Coding)
+**Student:** Hayley Vu · **App:** AstraSky Flight Booking · **Tool:** Cursor / Antigravity-style agent orchestration
+
+This journal records the **intent-driven prompts** used to generate, review, debug, and polish AstraSky. Prompts are rephrased for clarity (not raw chat dumps) and annotated with why they worked.
+
+---
+
+## Prompting philosophy
+I acted as **lead engineer + product designer**:
+1. Define role, constraints, and success criteria first.
+2. Force a written plan before code.
+3. Insert human review into the plan (do not accept blindly).
+4. Debug with evidence (error text, HTTP status, UI symptoms).
+5. Expand features from research, then simplify UX for usability.
+
+---
+
+[2026-08-01 15:09] INTENT: Kickoff: architecture before code
+ROLE: Senior full-stack engineer + product designer.  
+OUTCOME: Build AstraSky, a high-trust international flight booking app.  
+CONSTRAINTS: Next.js App Router, Tailwind, Lucide; persistent SQLite (not in-memory).  
+SUCCESS: ≥12 seeded flights; glass UI; trip-type toggles; side-by-side search/results; **carbon footprint + $12 Green Offset** as the custom differentiator; booking writes to SQLite and decrements seats.  
+GATE: Write `implementation_plan.md` + `seed.js` before app code; log every turn.
+
+WHY IT WORKS: Role + measurable done criteria + ordered gate → AI plans instead of dumping code.
+
+---
+
+[2026-08-01 15:13] INTENT: Human review before build
+Amend the plan with “Human Engineering & Product Review” above Verification: (1) file-backed `astrasky.db`, (2) sticky search panel, (3) email/name validation + overbooking guards. Then install, seed, run dev server.
+
+WHY IT WORKS: Proves critical review of the AI plan; review becomes product history.
+
+---
+
+[2026-08-01 15:29] INTENT: Fix seed foreign-key failure
+DEBUG: `DELETE FROM flights` failed while bookings referenced flights.  
+DIRECTIVE: Delete bookings first, re-seed 12 routes, restart server.
+
+WHY IT WORKS: Exact failure + desired end state.
+
+---
+
+[2026-08-01 15:30] INTENT: Fix home-route 404
+OBSERVED: Browser showed `/_not-found`; `/` never compiled.  
+DIRECTIVE: Isolate client types from `better-sqlite3`, clear bad cache/watcher, confirm GET `/` = 200.
+
+WHY IT WORKS: Symptom + evidence + verification signal.
+
+---
+
+[2026-08-01 15:35] INTENT: Audit features + competitive research
+Confirm carbon calculator / seat map / dynamic pricing / itinerary. Survey Google Flights, Kayak, Expedia, airline sites. Recommend high-ROI features; keep prompt log professional.
+
+WHY IT WORKS: Separates facts vs ambition; research feeds backlog.
+
+---
+
+[2026-08-01 15:36] INTENT: Ship researched backlog
+Implement flex calendar, fare alerts/signals, seat map + bags/Wi‑Fi, all-in pricing, emissions badges, guest checkout steps, trip planner, disruption hints — persist in SQLite; keep carbon offset primary.
+
+WHY IT WORKS: Research → ordered backlog with constraints.
+
+---
+
+[2026-08-01 15:48] INTENT: Flex-date must change results
+OBSERVED: Calendar only highlighted.  
+DIRECTIVE: Refetch with `date`, apply flex fare + retargeted departure, scroll to results.
+
+WHY IT WORKS: UI chrome alone ≠ done; ties click to data.
+
+---
+
+[2026-08-01 15:57] INTENT: 24h refund + attendant contact
+My Reservations: full refund cancel within 24h (restore seat); Contact attendant messaging; persist status in SQLite.
+
+WHY IT WORKS: Clear product policy + scoped UI.
+
+---
+
+[2026-08-01 16:09] INTENT: Rubric docs + calmer light-glass UX
+Update plan to show AI draft + human corrections; finalize prompt log; restyle to light glass fare-selection composition (less feature dump), keep sky/teal AstraSky identity.
+
+WHY IT WORKS: Aligns deliverables to Prompting / Plan / Look & Feel rubrics.
+
+---
+
+[2026-08-01 16:14–16:30] INTENT: Interaction + contrast polish
+Make filter pills trigger (route / trip / cabin / price); raise contrast on My Reservations and checkout step pills for readability on light UI.
+
+WHY IT WORKS: Usability closure after visual redesign.
+
+---
+
+[2026-08-01 17:20] INTENT: Final exam packaging
+Finalize prompt_log + implementation_plan for Workshop 8 submission; draft ≤2:30 YouTube demo script covering SQLite seed, booking flow, and custom carbon feature. Leave placeholder for deployed URL + YouTube link.
+
+WHY IT WORKS: Submission-aware wrap-up; demo script maps 1:1 to rubric.
+
+---
+
+## Patterns applied (summary for rubric)
+1. Role + outcome first  
+2. Hard constraints (stack, SQLite persistence, custom feature)  
+3. Plan → seed → code → verify  
+4. Human review logged in the plan  
+5. Evidence-based debugging  
+6. Research → backlog → UX simplification  
+7. Policy prompts (24h refund)  
+8. Rubric-aware documentation  
